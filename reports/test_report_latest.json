@@ -1,6 +1,6 @@
 {
-  "timestamp": "20261129T173017",
-  "iso_time": "2026-11-29T17:30:17.991530",
+  "timestamp": "20261129T173335",
+  "iso_time": "2026-11-29T17:33:35.316708",
   "target_directory": "/run/media/multiplic/AGI/prismagi/mount/PRIME/compliance",
   "toolchain": {
     "pinned_toolchain": "leanprover/lean4:v4.32.2",
@@ -43,7 +43,7 @@
       "target": "cargo, lean, lake, lexlean, prismpm",
       "invariant": "INV-0039a",
       "status": "PASS",
-      "duration": 0.16146212094463408
+      "duration": 0.17732840299140662
     },
     {
       "id": "TS-02",
@@ -51,7 +51,7 @@
       "target": "lexlean lock --check (in app/)",
       "invariant": "INV-0039b",
       "status": "PASS",
-      "duration": 0.7478781800018623
+      "duration": 0.7731713620014489
     },
     {
       "id": "TS-03",
@@ -59,7 +59,7 @@
       "target": "lexlean check (in app/)",
       "invariant": "INV-0039c",
       "status": "PASS",
-      "duration": 0.7098907879553735
+      "duration": 0.761893826071173
     },
     {
       "id": "TS-04",
@@ -67,7 +67,7 @@
       "target": "lexlean verify (in app/)",
       "invariant": "INV-0039d",
       "status": "PASS",
-      "duration": 17.26411086693406
+      "duration": 17.83961851208005
     },
     {
       "id": "TS-05",
@@ -75,7 +75,7 @@
       "target": "prismpm check && prismpm build (in app/)",
       "invariant": "INV-0039e",
       "status": "PASS",
-      "duration": 91.47930118395016
+      "duration": 91.73536372394301
     },
     {
       "id": "TS-06",
@@ -83,7 +83,7 @@
       "target": "xtask check-model && xtask audit-limits",
       "invariant": "INV-0039f,g",
       "status": "PASS",
-      "duration": 0.04083267191890627
+      "duration": 0.03868862800300121
     },
     {
       "id": "TS-07",
@@ -91,7 +91,7 @@
       "target": "xtask audit-deferral && xtask audit-dependency-updates",
       "invariant": "INV-0039g",
       "status": "PASS",
-      "duration": 0.04048572399187833
+      "duration": 0.039074804983101785
     },
     {
       "id": "TS-08",
@@ -99,7 +99,7 @@
       "target": "cargo test --workspace",
       "invariant": "INV-0039h",
       "status": "PASS",
-      "duration": 0.04009684198535979
+      "duration": 0.039417947991751134
     },
     {
       "id": "TS-09",
@@ -107,7 +107,7 @@
       "target": "cargo test -p cargo-oscal -- test_d7",
       "invariant": "INV-0039i",
       "status": "PASS",
-      "duration": 0.04007937794085592
+      "duration": 0.0392221239162609
     }
   ],
   "summary": {

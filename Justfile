@@ -93,3 +93,11 @@ model-write:
 #     just new-capability CX-01 build parsing "A parsed document round-trips"
 new-capability id level suite statement:
     cargo run -q --locked -p xtask -- new-capability {{quote(id)}} {{quote(level)}} {{quote(suite)}} {{quote(statement)}}
+
+# ADR-0010: Compile the template into dist/template via xtask
+generate-template:
+    cargo run -q --locked -p xtask -- generate-template
+
+# ADR-0010: Verify the compiled template against all acceptance suites
+verify-template:
+    cargo run -q --locked -p xtask -- verify-template

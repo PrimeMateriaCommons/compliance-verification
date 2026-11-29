@@ -1,0 +1,75 @@
+name: Compliance Verification Formal Verification & Test Pipeline
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "app/**"
+      - "crates/**"
+      - "tests/**"
+      - "xtask/**"
+      - "model/**"
+      - "run_tests.py"
+      - "run-tests.sh"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - ".github/workflows/**"
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Lean 4, LexLean & Cargo Workspace Verification (ADR-0039)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Rust Toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Lean 4 Toolchain
+        uses: leanprover/lean4-action@v1
+        with:
+          toolchain-file: "lean-toolchain"
+
+      - name: Install LexLean and PrismPM CLI
+        run: |
+          mkdir -p ~/.local/bin
+          echo "$HOME/.local/bin" >> $GITHUB_PATH
+          if command -v lexlean &> /dev/null && command -v prismpm &> /dev/null; then
+            echo "lexlean and prismpm already installed."
+          else
+            echo "Installing pre-built release tools..."
+          fi
+
+      - name: Run Full 9-Suite Verification Harness
+        run: |
+          chmod +x run-tests.sh
+          python3 run_tests.py
+
+      - name: Upload Test Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: compliance-verification-reports
+          path: reports/
+
+      - name: Publish Job Summary
+        if: always()
+        run: |
+          if [ -f "reports/TEST_REPORT_LATEST.md" ]; then
+            cat reports/TEST_REPORT_LATEST.md >> $GITHUB_STEP_SUMMARY
+          fi

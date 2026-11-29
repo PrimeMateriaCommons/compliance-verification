@@ -1,7 +1,7 @@
 # Compliance Verification Formal Verification & Test Report
 
 - **Status**: `PASSED`
-- **Execution Timestamp**: `2026-11-29T17:33:35.316708`
+- **Execution Timestamp**: `2026-11-29T17:42:15.446645`
 - **Target Directory**: [`/run/media/multiplic/AGI/prismagi/mount/PRIME/compliance`](file:///run/media/multiplic/AGI/prismagi/mount/PRIME/compliance)
 - **Governing Architecture Record**: [ADR-0039: Compliance Verification Production Test Harness](file:///home/multiplic/adr/03_accepted/ADR-0039-compliance-verification-production-test-harness-and-ci-cd.md)
 - **Lean Toolchain**: `leanprover/lean4:v4.32.2`
@@ -31,14 +31,14 @@
 
 | Suite ID | Test Name | Target / Command | Invariant | Result | Duration |
 | :--- | :--- | :--- | :---: | :---: | :--- |
-| TS-01 | Toolchain Pin & Runtime Environment | `cargo, lean, lake, lexlean, prismpm` | `INV-0039a` | PASS | 0.177s |
-| TS-02 | LexLean Lock Parity & Canonical Config | `lexlean lock --check (in app/)` | `INV-0039b` | PASS | 0.773s |
-| TS-03 | Semantic IR AST & Module Type Check | `lexlean check (in app/)` | `INV-0039c` | PASS | 0.762s |
-| TS-04 | Lean 4 Kernel Formal Verification | `lexlean verify (in app/)` | `INV-0039d` | PASS | 17.840s |
-| TS-05 | PrismPM Release Compilation | `prismpm check && prismpm build (in app/)` | `INV-0039e` | PASS | 91.735s |
+| TS-01 | Toolchain Pin & Runtime Environment | `cargo, lean, lake, lexlean, prismpm` | `INV-0039a` | PASS | 0.169s |
+| TS-02 | LexLean Lock Parity & Canonical Config | `lexlean lock --check (in app/)` | `INV-0039b` | PASS | 0.751s |
+| TS-03 | Semantic IR AST & Module Type Check | `lexlean check (in app/)` | `INV-0039c` | PASS | 0.719s |
+| TS-04 | Lean 4 Kernel Formal Verification | `lexlean verify (in app/)` | `INV-0039d` | PASS | 16.138s |
+| TS-05 | PrismPM Release Compilation | `prismpm check && prismpm build (in app/)` | `INV-0039e` | PASS | 88.821s |
 | TS-06 | UOR Model Conformance & Limits Audit | `xtask check-model && xtask audit-limits` | `INV-0039f,g` | PASS | 0.039s |
-| TS-07 | Zero Deferral & Dependency Maintenance | `xtask audit-deferral && xtask audit-dependency-updates` | `INV-0039g` | PASS | 0.039s |
-| TS-08 | Rust Workspace Unit & Integration Suites | `cargo test --workspace` | `INV-0039h` | PASS | 0.039s |
+| TS-07 | Zero Deferral & Dependency Maintenance | `xtask audit-deferral && xtask audit-dependency-updates` | `INV-0039g` | PASS | 0.041s |
+| TS-08 | Rust Workspace Unit & Integration Suites | `cargo test --workspace` | `INV-0039h` | PASS | 0.040s |
 | TS-09 | Active Falsification Mutant Gate | `cargo test -p cargo-oscal -- test_d7` | `INV-0039i` | PASS | 0.039s |
 
 ---

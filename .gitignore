@@ -34,3 +34,7 @@ screens/
 # The proof `just app` keeps for bootstrap.yml to cache (see Justfile).
 .prism-proof/
 .prism-proof.log
+
+# Timestamped report archive
+reports/*_20*.md
+reports/*_20*.json

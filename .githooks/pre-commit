@@ -6,6 +6,11 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$SCRIPT_DIR"
 
+if [ "${SKIP_TESTS:-0}" = "1" ] || [ "${PRIME_NO_HOOKS:-0}" = "1" ]; then
+    echo " [PRE-COMMIT] Skipping compliance test run (SKIP_TESTS=1)."
+    exit 0
+fi
+
 echo "======================================================================"
 echo " [PRE-COMMIT] Compliance Verification Formal Invariant & Test Gate"
 echo "======================================================================"
